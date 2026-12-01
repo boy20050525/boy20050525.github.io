@@ -5,7 +5,7 @@ description: This post demonstrates the copyProtection frontmatter option with g
 pinned: false
 tags: [Copy Protection]
 category: Examples
-draft: false
+draft: true
 copyProtection:
     blockSelection: true
     blockClipboard: true
