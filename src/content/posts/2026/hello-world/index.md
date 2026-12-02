@@ -3,7 +3,7 @@ title: 關於我一直想要有一個自己的網域這件事
 published: 2026-12-02
 description: 一切的起源，從一個想法開始
 cover: "./img/cover.jpg"
-tags: [心情， 想法]
+tags: [心情, 想法]
 category: Life
 pinned: true
 draft: false
