@@ -220,7 +220,7 @@ async function main() {
     for (const srcFile of sources) {
         const raw = fs.readFileSync(srcFile, "utf8");
         const { data } = matter(raw);
-        if (data.draft === true || data.translate === false) continue; // 草稿或指定不翻
+        if (data.draft === true || data.translate === false || data.encrypted === true) continue; // 草稿、指定不翻、加密文章
         const rel = toPosix(path.relative(SOURCE_DIR, srcFile));
         for (const lang of targetsFor(sourceLangOf(data))) {
             const outFile = path.join(OUTPUT_DIR, lang, rel);

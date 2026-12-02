@@ -21,53 +21,62 @@ const tagsSchema = z.preprocess((arg) => {
     return parseTags(arg);
 }, z.array(z.string()).optional().default([]));
 
+// [MOD] extract post schema so posts and translations can share it
+const postSchema = z.object({
+    title: z.coerce.string(),
+    directoryTitle: z.coerce.string().optional().default("").transform(s => s.trim()),
+    published: optionalDateSchema,
+    updated: optionalDateSchema,
+    description: z.string().optional().default(""),
+    cover: z.string().optional().default(""),
+    coverInContent: z.boolean().optional().default(false),
+    category: categorySchema,
+    tags: tagsSchema,
+    lang: z.string().optional().default(""),
+    pinned: z.boolean().optional().default(false),
+    author: z.string().optional().default(""),
+    sourceLink: z.string().optional().default(""),
+    licenseName: z.string().optional().default(""),
+    licenseUrl: z.string().optional().default(""),
+    comment: z.boolean().optional().default(true),
+    draft: z.boolean().optional().default(false),
+
+    /* Page encryption fields */
+    encrypted: z.boolean().optional().default(false),
+    password: z.string().optional().default(""),
+
+    /* Copy protection fields */
+    copyProtection: z.object({
+        blockSelection: z.boolean().optional().default(false),
+        blockClipboard: z.boolean().optional().default(false),
+        blockContextMenu: z.boolean().optional().default(false),
+        blockDevTools: z.boolean().optional().default(false),
+    }).optional().default({
+        blockSelection: false,
+        blockClipboard: false,
+        blockContextMenu: false,
+        blockDevTools: false,
+    }),
+
+    /* Custom routeName */
+    routeName: z.string().optional(),
+
+    /* For internal use */
+    prevTitle: z.string().default(""),
+    prevSlug: z.string().default(""),
+    nextTitle: z.string().default(""),
+    nextSlug: z.string().default(""),
+});
+
 const postsCollection = defineCollection({
     loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/posts" }),
-    schema: z.object({
-        title: z.coerce.string(),
-        directoryTitle: z.coerce.string().optional().default("").transform(s => s.trim()),
-        published: optionalDateSchema,
-        updated: optionalDateSchema,
-        description: z.string().optional().default(""),
-        cover: z.string().optional().default(""),
-        coverInContent: z.boolean().optional().default(false),
-        category: categorySchema,
-        tags: tagsSchema,
-        lang: z.string().optional().default(""),
-        pinned: z.boolean().optional().default(false),
-        author: z.string().optional().default(""),
-        sourceLink: z.string().optional().default(""),
-        licenseName: z.string().optional().default(""),
-        licenseUrl: z.string().optional().default(""),
-        comment: z.boolean().optional().default(true),
-        draft: z.boolean().optional().default(false),
+    schema: postSchema,
+});
 
-        /* Page encryption fields */
-        encrypted: z.boolean().optional().default(false),
-        password: z.string().optional().default(""),
-
-        /* Copy protection fields */
-        copyProtection: z.object({
-            blockSelection: z.boolean().optional().default(false),
-            blockClipboard: z.boolean().optional().default(false),
-            blockContextMenu: z.boolean().optional().default(false),
-            blockDevTools: z.boolean().optional().default(false),
-        }).optional().default({
-            blockSelection: false,
-            blockClipboard: false,
-            blockContextMenu: false,
-            blockDevTools: false,
-        }),
-
-        /* Custom routeName */
-        routeName: z.string().optional(),
-
-        /* For internal use */
-        prevTitle: z.string().default(""),
-        prevSlug: z.string().default(""),
-        nextTitle: z.string().default(""),
-        nextSlug: z.string().default(""),
-    }),
+// [MOD]register translations content collection
+const translationsCollection = defineCollection({
+    loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/translations" }),
+    schema: postSchema,
 });
 
 const specCollection = defineCollection({
@@ -80,5 +89,6 @@ const specCollection = defineCollection({
 
 export const collections = {
     posts: postsCollection,
+    translations: translationsCollection,
     spec: specCollection,
 };
