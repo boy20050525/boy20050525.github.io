@@ -1,0 +1,87 @@
+---
+// src/components/PostTranslations.astro
+// 在文章頁顯示「其他語言版本」的切換連結；原文頁與譯文頁都可以放。
+import { getCollection, getEntry } from "astro:content";
+import { LANGUAGE_CONFIG } from "@i18n/language";
+import { getPostUrl } from "@utils/url"; // 【新增】用主題自己的函式組原文網址（支援 routeName）
+
+interface Props {
+    slug: string; // 原文的 slug（例如 hello）
+    current?: string; // 目前頁面的語言；原文頁不用傳
+}
+const DEFAULT_LANG = "zh_hant"; // 與 scripts/translate-posts.mjs 的 SOURCE_LANG 相同
+const ALIAS: Record<string, string> = { zh_tw: "zh_hant", zh_hk: "zh_hant", zh_cn: "zh_hans", zh: "zh_hans", en_us: "en", en_gb: "en", ja_jp: "ja" };
+const AI_NOTICE: Record<string, string> = {
+    en: "This post was translated by AI.",
+    ja: "この記事は AI によって翻訳されました。",
+    zh_hans: "本文由 AI 翻译。",
+    zh_hant: "本文由 AI 翻譯。",
+};
+
+const { slug, current: currentProp } = Astro.props;
+// 原文的語言：看原文 frontmatter 的 lang，沒寫就用預設語言
+const original = await getEntry("posts", slug);
+const rawLang = String(original?.data.lang ?? "").toLowerCase().replace(/-/g, "_");
+const SOURCE_LANG = LANGUAGE_CONFIG[(ALIAS[rawLang] ?? rawLang) as keyof typeof LANGUAGE_CONFIG]
+    ? (ALIAS[rawLang] ?? rawLang)
+    : DEFAULT_LANG;
+const current = currentProp ?? SOURCE_LANG;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const nameOf = (code: string) =>
+    (LANGUAGE_CONFIG as Record<string, { displayName: string }>)[code]?.displayName ?? code;
+
+const translations = (await getCollection("translations")).filter(
+    (e) => e.id.split("/").slice(1).join("/") === slug,
+);
+const links = [
+    // 【修改】原文網址改用主題的 getPostUrl()，跟主題其他地方的文章連結一致（原本寫死成 /posts/<slug>/）
+    { code: SOURCE_LANG, href: original ? getPostUrl(original) : `${base}/posts/${slug}/` },
+    ...translations.map((e) => {
+        const code = e.id.split("/")[0];
+        return { code, href: `${base}/${code}/posts/${slug}/` };
+    }),
+];
+---
+
+{/* 【修改】加上主題的文字顏色 class，深色模式下才看得清楚（原本沒設定顏色，深色背景上是黑字） */}
+{translations.length > 0 && (
+    <div class="post-translations ignore notranslate text-black/50 dark:text-white/50">
+        {current !== SOURCE_LANG && AI_NOTICE[current] && (
+            <p class="post-translations-notice">{AI_NOTICE[current]}</p>
+        )}
+        <nav aria-label="Languages">
+            {links.map((l) =>
+                l.code === current ? (
+                    <strong class="text-black/75 dark:text-white/75">{nameOf(l.code)}</strong>
+                ) : (
+                    <a
+                        href={l.href}
+                        hreflang={LANGUAGE_CONFIG[l.code as keyof typeof LANGUAGE_CONFIG]?.locale}
+                        class="text-(--primary)"
+                    >
+                        {nameOf(l.code)}
+                    </a>
+                ),
+            )}
+        </nav>
+    </div>
+)}
+
+<style>
+    .post-translations {
+        margin: 0 0 1.5rem;
+        font-size: 0.875rem;
+        opacity: 0.85;
+    }
+    .post-translations nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+    .post-translations a {
+        text-decoration: underline;
+    }
+    .post-translations-notice {
+        margin-bottom: 0.5rem;
+    }
+</style>
