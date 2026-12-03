@@ -17,9 +17,9 @@ const SOURCE_DIR = "src/content/posts"; // 原文資料夾
 const OUTPUT_DIR = "src/content/translations"; // 譯文輸出資料夾
 const CACHE_FILE = "scripts/.translation-cache.json"; // 記錄哪些已翻過（要 commit）
 const SOURCE_LANG = "zh_hant"; // 你「預設」寫文章用的語言（文章 frontmatter 的 lang 可個別覆蓋）
-const TARGET_LANGS = ["en", "ja", "zh_hans"]; // 要翻成哪些語言（原文語言會自動排除、預設語言會自動補上）
+const TARGET_LANGS = ["en"]; // 要翻成哪些語言（原文語言會自動排除、預設語言會自動補上）
 const FRONTMATTER_FIELDS = ["title", "description"]; // 要翻的 frontmatter 欄位
-const CHUNK_SIZE = 6000; // 每次送給 AI 的最大字元數
+const CHUNK_SIZE = 20000; // 每次送給 AI 的最大字元數
 const PROMPT_VERSION = 1; // 改了翻譯規則想全部重翻時，把數字 +1
 // ====================================
 
