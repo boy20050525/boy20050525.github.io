@@ -2,6 +2,8 @@
 import { i18n } from "@i18n/translation";
 import I18nKey from "@i18n/i18nKey";
 import Icon from "@components/common/icon.astro";
+import { siteConfig } from "@/config"; // 【新增】讀取網站語言
+import { langToLocaleMap } from "@i18n/language"; // 【新增】語言代碼 → 日期格式用的 locale
 
 
 export interface Props {
@@ -58,7 +60,7 @@ const getTypeIcon = (type: string) => {
 const getTypeColor = (type: string) => {
     switch (type) {
         case "education":
-            return "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400";
+            return "bg-blue-1a00 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400";
         case "work":
             return "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400";
         case "project":
@@ -103,7 +105,8 @@ const getLinkIcon = (type: string) => {
 // 格式化日期
 const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString("zh-CN", { year: "numeric", month: "long" });
+    // 【修改】原本寫死 "zh-CN"，不管網站語言都顯示「2024年3月」；改成跟著網站語言（例如英文顯示 March 2024）
+    return date.toLocaleDateString(langToLocaleMap[siteConfig.lang] ?? "en-US", { year: "numeric", month: "long" });
 };
 
 // 计算持续时间
@@ -330,7 +333,8 @@ const itemColor = item.color || "#3B82F6";
                         ))}
                         {item.achievements.length > 3 && (
                             <li class={`text-black/60 dark:text-white/60 ${sizeClasses.description}`}>
-                                ... 还有 {item.achievements.length - 3} 项成就
+                                {/* 【修改】原本寫死「... 还有 N 项成就」 */}
+                                {i18n(I18nKey.timelineMoreAchievements).replace("{0}", String(item.achievements.length - 3))}
                             </li>
                         )}
                     </ul>

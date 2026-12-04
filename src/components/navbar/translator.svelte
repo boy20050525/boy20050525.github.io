@@ -9,7 +9,15 @@ import { getSupportedTranslateLanguages } from "@/i18n/language";
 import DropdownItem from "@/components/common/DropdownItem.svelte";
 import DropdownPanel from "@/components/common/DropdownPanel.svelte";
 import Icon from "@components/common/icon.svelte";
+import { i18n } from "@i18n/translation"; // 【新增】
+import I18nKey from "@i18n/i18nKey"; // 【新增】
 
+
+// 【新增】選單標題：顯示網站語言的「選擇語言」，不是英文時後面再附上英文，看不懂目前語言的人也找得到
+const selectLanguageLabel = i18n(I18nKey.selectLanguage);
+const selectLanguageTitle = selectLanguageLabel === "Select Language"
+    ? selectLanguageLabel
+    : `${selectLanguageLabel} / Select Language`;
 
 let isOpen = $state(false);
 let translatePanel: HTMLElement | undefined = $state();
@@ -107,7 +115,7 @@ onDestroy(() => {
             class="p-4 w-full"
         >
             <div class="text-sm font-medium text-(--primary) mb-3 px-1">
-                选择语言 / Select Language
+                {selectLanguageTitle}<!-- 【修改】原本寫死「选择语言 / Select Language」 -->
             </div>
             <div class="grid grid-cols-1 gap-2 max-h-64 overflow-y-auto">
                 {#each languages as lang}

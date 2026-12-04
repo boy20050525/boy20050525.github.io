@@ -148,6 +148,7 @@ enum I18nKey {
     timelineCurrentRole = "timelineCurrentRole",
     timelineEmployed = "timelineEmployed",
     timelineAvailable = "timelineAvailable",
+    timelineMoreAchievements = "timelineMoreAchievements", // 【新增】「...還有 N 項成就」
 
     // 短文页面
     diary = "diary",
@@ -269,6 +270,16 @@ enum I18nKey {
     musicCollapse = "musicCollapse",
     musicVolume = "musicVolume",
     musicExpand = "musicExpand",
+    // 【新增】音樂播放器原本寫死的文字
+    musicPlaySong = "musicPlaySong",
+    musicCover = "musicCover",
+    musicNoLyrics = "musicNoLyrics",
+    musicLyricsLoading = "musicLyricsLoading",
+    musicSeekToLyric = "musicSeekToLyric",
+    musicToggleLyrics = "musicToggleLyrics",
+
+    // 【新增】語言選單
+    selectLanguage = "selectLanguage",
 }
 
 export default I18nKey;

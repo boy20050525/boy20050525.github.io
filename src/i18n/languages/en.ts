@@ -151,6 +151,7 @@ export const en: Translation = {
     [Key.timelineCurrentRole]: "Current Status",
     [Key.timelineEmployed]: "Employed",
     [Key.timelineAvailable]: "Available",
+    [Key.timelineMoreAchievements]: "...and {0} more achievements", // 【新增】
 
     // Diary Page
     [Key.diary]: "Diary",
@@ -272,4 +273,14 @@ export const en: Translation = {
     [Key.musicCollapse]: "Collapse player",
     [Key.musicVolume]: "Volume",
     [Key.musicExpand]: "Expand music player",
+    // 【新增】音樂播放器原本寫死的文字
+    [Key.musicPlaySong]: "Play {0} - {1}",
+    [Key.musicCover]: "Cover",
+    [Key.musicNoLyrics]: "No lyrics",
+    [Key.musicLyricsLoading]: "Loading lyrics...",
+    [Key.musicSeekToLyric]: "Jump to this line",
+    [Key.musicToggleLyrics]: "Toggle lyrics",
+
+    // 【新增】Language Menu
+    [Key.selectLanguage]: "Select Language",
 };
