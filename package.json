@@ -11,7 +11,11 @@
 		"build": "node scripts/generate-icons.js && node scripts/build-with-pagefind.cjs",
 		"preview": "astro preview",
 		"astro": "astro",
-		"new-post": "node scripts/new-post.js"
+		"new-post": "node scripts/new-post.js",
+		"translate": "node scripts/translate-ui.mjs && node scripts/translate-posts.mjs",
+		"translate:posts": "node scripts/translate-posts.mjs",
+		"translate:ui": "node scripts/translate-ui.mjs",
+		"i18n:check": "node scripts/find-hardcoded.mjs"
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.10",
