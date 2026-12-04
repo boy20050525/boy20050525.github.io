@@ -225,7 +225,15 @@
     "musicProgress": "4664827f8e89",
     "musicCollapse": "b229034eb7c3",
     "musicVolume": "b10fb966d720",
-    "musicExpand": "d95337ce0bd8"
+    "musicExpand": "d95337ce0bd8",
+    "timelineMoreAchievements": "3129512d47b0",
+    "musicPlaySong": "c9f7f14a9b2f",
+    "musicCover": "fa8d84566676",
+    "musicNoLyrics": "2615ab8b4453",
+    "musicLyricsLoading": "79adb2fada3a",
+    "musicSeekToLyric": "03837e023bb7",
+    "musicToggleLyrics": "e75f7ec236c0",
+    "selectLanguage": "2d8f9954cb33"
   },
   "ja": {
     "loading": "ba0eebf37956",
@@ -453,7 +461,15 @@
     "musicProgress": "4664827f8e89",
     "musicCollapse": "b229034eb7c3",
     "musicVolume": "b10fb966d720",
-    "musicExpand": "d95337ce0bd8"
+    "musicExpand": "d95337ce0bd8",
+    "timelineMoreAchievements": "3129512d47b0",
+    "musicPlaySong": "c9f7f14a9b2f",
+    "musicCover": "fa8d84566676",
+    "musicNoLyrics": "2615ab8b4453",
+    "musicLyricsLoading": "79adb2fada3a",
+    "musicSeekToLyric": "03837e023bb7",
+    "musicToggleLyrics": "e75f7ec236c0",
+    "selectLanguage": "2d8f9954cb33"
   },
   "zh_hans": {
     "loading": "ba0eebf37956",
@@ -681,6 +697,14 @@
     "musicProgress": "4664827f8e89",
     "musicCollapse": "b229034eb7c3",
     "musicVolume": "b10fb966d720",
-    "musicExpand": "d95337ce0bd8"
+    "musicExpand": "d95337ce0bd8",
+    "timelineMoreAchievements": "3129512d47b0",
+    "musicPlaySong": "c9f7f14a9b2f",
+    "musicCover": "fa8d84566676",
+    "musicNoLyrics": "2615ab8b4453",
+    "musicLyricsLoading": "79adb2fada3a",
+    "musicSeekToLyric": "03837e023bb7",
+    "musicToggleLyrics": "e75f7ec236c0",
+    "selectLanguage": "2d8f9954cb33"
   }
 }

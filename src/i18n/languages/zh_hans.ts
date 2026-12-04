@@ -272,4 +272,14 @@ export const zh_hans: Translation = {
     [Key.musicCollapse]: "折叠播放器",
     [Key.musicVolume]: "音量控制",
     [Key.musicExpand]: "展开音乐播放器",
+
+    // ↓ 由 scripts/translate-ui.mjs 自動補上（請檢查）
+    [Key.timelineMoreAchievements]: "……以及另外 {0} 项成就",
+    [Key.musicPlaySong]: "播放 {0} - {1}",
+    [Key.musicCover]: "封面",
+    [Key.musicNoLyrics]: "暂无歌词",
+    [Key.musicLyricsLoading]: "正在加载歌词...",
+    [Key.musicSeekToLyric]: "跳转到此句",
+    [Key.musicToggleLyrics]: "切换歌词",
+    [Key.selectLanguage]: "选择语言",
 };

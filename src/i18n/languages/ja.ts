@@ -272,4 +272,14 @@ export const ja: Translation = {
     [Key.musicCollapse]: "プレイヤーを閉じる",
     [Key.musicVolume]: "音量調節",
     [Key.musicExpand]: "音楽プレイヤーを展開",
+
+    // ↓ 由 scripts/translate-ui.mjs 自動補上（請檢查）
+    [Key.timelineMoreAchievements]: "ほか {0} 件の実績",
+    [Key.musicPlaySong]: "{0} - {1} を再生",
+    [Key.musicCover]: "カバー",
+    [Key.musicNoLyrics]: "歌詞なし",
+    [Key.musicLyricsLoading]: "歌詞を読み込み中...",
+    [Key.musicSeekToLyric]: "この行へジャンプ",
+    [Key.musicToggleLyrics]: "歌詞の表示を切り替え",
+    [Key.selectLanguage]: "言語を選択",
 };

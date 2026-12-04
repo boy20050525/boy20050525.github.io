@@ -272,4 +272,14 @@ export const zh_hant: Translation = {
     [Key.musicCollapse]: "折疊播放器",
     [Key.musicVolume]: "音量控制",
     [Key.musicExpand]: "展開音樂播放器",
+
+    // ↓ 由 scripts/translate-ui.mjs 自動補上（請檢查）
+    [Key.timelineMoreAchievements]: "⋯⋯以及另外 {0} 項成就",
+    [Key.musicPlaySong]: "播放 {0} - {1}",
+    [Key.musicCover]: "封面",
+    [Key.musicNoLyrics]: "無歌詞",
+    [Key.musicLyricsLoading]: "正在載入歌詞...",
+    [Key.musicSeekToLyric]: "跳至此行",
+    [Key.musicToggleLyrics]: "切換歌詞",
+    [Key.selectLanguage]: "選擇語言",
 };
