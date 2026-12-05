@@ -14,15 +14,26 @@ const config = {
 };
 ---
 
-<div id="comment-container"></div>
+<!-- 【修改】把這一頁應該用的留言串 path 寫在元素上；換頁（swup）時這個元素會一起換掉，所以永遠是目前頁面的值 -->
+<div id="comment-container" data-path={Astro.props.path}></div>
 <script is:inline defer src="https://unpkg.com/twikoo@2.0.13/dist/twikoo.min.js"></script>
 <link rel="stylesheet" href={url("/assets/css/twikoo.css")} />
 <script is:inline define:vars={{ config }}>
-    function getCurrentPath() {
-        const pathname = window.location.pathname;
+    // 【新增】統一去掉結尾的 /，讓同一個網址不管有沒有 / 都對到同一串留言（跟原本的寫法一致）
+    function normalizePath(pathname) {
         return pathname.endsWith("/") && pathname.length > 1
             ? pathname.slice(0, -1)
             : pathname;
+    }
+
+    function getCurrentPath() {
+        // 【新增】優先用元件傳進來的 path（譯文頁傳的是原文網址，所以各語言共用同一串留言）
+        const commentEl = document.getElementById("comment-container");
+        const assignedPath = commentEl && commentEl.dataset.path;
+        if (assignedPath) return normalizePath(assignedPath);
+
+        // 沒有傳 path 時，照原本的做法用目前頁面的網址
+        return normalizePath(window.location.pathname); // 【修改】改用共用的 normalizePath
     }
 
     function createTwikooConfig() {
