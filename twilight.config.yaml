@@ -348,9 +348,9 @@ post:
     # 评论配置
     comment:
         # 启用评论功能
-        enable: false
+        enable: true
         # 评论服务提供商 ("waline" | "twikoo") 不填则自动选择已配置的服务
-        provider:
+        provider: twikoo
         # Waline 评论系统配置
         waline:
             # 服务端地址
@@ -360,7 +360,7 @@ post:
         # Twikoo 评论系统配置
         twikoo:
             # 环境 ID
-            envId: ""
+            envId: "https://twikoo-hlk6nvo84-lumen-ffde.vercel.app/"
             # 语言 (留空则使用站点语言)
             lang: ""
 
