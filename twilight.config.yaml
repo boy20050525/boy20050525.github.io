@@ -360,7 +360,7 @@ post:
         # Twikoo 评论系统配置
         twikoo:
             # 环境 ID
-            envId: "https://twikoo-hlk6nvo84-lumen-ffde.vercel.app/"
+            envId: "https://twikoo-one-orpin.vercel.app/"
             # 语言 (留空则使用站点语言)
             lang: ""
 
