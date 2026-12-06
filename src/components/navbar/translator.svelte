@@ -2,7 +2,7 @@
 import { onDestroy, onMount } from "svelte";
 
 import { BREAKPOINT_LG } from "@constants/breakpoints";
-import { getTranslateLanguageFromConfig, getSiteLanguage, setStoredLanguage, getDefaultLanguage } from "@/utils/language";
+import { getTranslateLanguageFromConfig, getSiteLanguage, setStoredLanguage, getDefaultLanguage, getSourceLangForTarget } from "@/utils/language"; // 【修改】多 import getSourceLangForTarget
 import { onClickOutside } from "@utils/widget";
 import { siteConfig } from "@/config";
 import { getSupportedTranslateLanguages } from "@/i18n/language";
@@ -56,6 +56,8 @@ async function changeLanguage(languageCode: string) {
         }
         // 获取翻译实例
         const translate = (window as any).translate;
+        // 【新增】先依要切換的語言設定「原本語言」，選英文時中文的標題、內文才會被翻譯
+        translate.language.setLocal(getSourceLangForTarget(languageCode, sourceLanguage));
         // 检查是否切换回源语言
         const localLang = translate.language.getLocal();
         // 统一使用 changeLanguage 方法

@@ -62,6 +62,21 @@ function resolveSupportedLang(code: string): SupportedLanguage | undefined {
     return undefined;
 }
 
+// 【新增】文章內容的語言：文章用繁中寫，介面文字則是 siteConfig.lang（英文）
+const CONTENT_TRANSLATE_LANG = "chinese_traditional";
+
+/**
+ * 【新增】決定要告訴 translate.js「網頁原本是什麼語言」。
+ * 網頁是混合的：介面是英文、文章標題和內文是中文。
+ * - 訪客選的語言（目標）就是介面語言（英文）時：把原本語言當成中文，
+ *   translate.js 才會把中文的標題、內文翻成英文；本來就是英文的介面文字會被略過。
+ * - 其他情況（沒選過、選繁中、日文……）：照原本的做法，以介面語言為原本語言。
+ */
+export function getSourceLangForTarget(targetLang: string | null, uiLang: string): string {
+    if (targetLang && targetLang === uiLang) return CONTENT_TRANSLATE_LANG;
+    return uiLang;
+}
+
 // 获取解析后的站点语言代码
 export function getResolvedSiteLang(): SupportedLanguage {
     const configLang = getDefaultLanguage();
@@ -148,7 +163,9 @@ export function initTranslateService(): void {
     }
     // 设置源语言（始终是网站渲染的语言）
     const resolvedLang = getResolvedSiteLang();
-    const sourceLang = getTranslateLanguageFromConfig(resolvedLang);
+    // 【修改】原本直接用介面語言（英文）當原本語言，選英文時中文標題就不會被翻；改成依訪客選的語言決定
+    const uiLang = getTranslateLanguageFromConfig(resolvedLang);
+    const sourceLang = getSourceLangForTarget(getStoredLanguage(), uiLang);
     translate.language.setLocal(sourceLang);
     // 获取目标语言（缓存 -> 配置 -> 浏览器）
     const targetLang = getSiteLanguage(resolvedLang);
