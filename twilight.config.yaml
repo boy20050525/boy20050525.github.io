@@ -29,6 +29,7 @@ site:
             - "style"
             - "code"
             - "pre"
+            - "svg"
     # 时区配置
     timeZone: 8
     # 字体配置
