@@ -129,7 +129,7 @@ git push
 
 #### 想用自己的網域？
 
-`your-username.github.io` 能用，但有自己的網域還是比較有感覺。怎麼把 GitHub Pages 綁到 Cloudflare 管理的網域，我會在下一篇詳細說明！
+`your-username.github.io` 能用，但有自己的網域還是比較有感覺。怎麼把 GitHub Pages 綁到 Cloudflare 的網域，可以看[這篇](/posts/2026/astro-custom-domain/)！
 
 ---
 
@@ -184,6 +184,6 @@ GitHub Pages 的免費方案要求 repo 是公開的。這代表：就算文章�
 
 從完全不懂、連要選哪個架站工具都猶豫很久，到現在網站真的上線、還綁上自己的網域，回頭看其實每一步都不難，只是第一次做會卡在很多小地方。
 
-下一篇會跟大家分享：怎麼在 Cloudflare 買一個屬於自己的網域並串接上線，讓網站真正用自己的網址被大家看見！
+想知道怎麼在 Cloudflare 買一個屬於自己的網域、綁到 GitHub Pages 上，讓網站真正用自己的網址被大家看見，可以看[下一篇](/posts/2026/astro-custom-domain/)！
 
 期待這篇能幫你少踩幾個坑。如果你也正在用 Astro 架站，或是照著做卡住了，歡迎在下面留言告訴我！
