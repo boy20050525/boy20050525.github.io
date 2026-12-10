@@ -2,19 +2,26 @@
 title: Friends
 ---
 
-## How to Apply
+This site wouldn't exist without the tools and people above. Thank you! 
 
-Please send your website information to: xxx@xxx.com
+## Exchange Links
 
-Email Subject:
+Friend link exchanges are always welcome! If your site is actively updated and friendly, leave a comment below with your site information, and I'll add you to the list.
+
+**Comment template:**
+
 ```
-Request to Add Friend
+Site Name:
+Site Desc:
+Site Link:
+Avatar Link:
 ```
 
-Email Content (Template):
+**My information:**
+
 ```
-Site Name: [Your Site Name]
-Site Desc: [Your Site Description]
-Site Link: [Your Site Link]
-Avatar Link: [Your Avatar Link]
+Site Name: Lumen C
+Site Desc: Illuminate Our Paths
+Site Link: https://lumenchiu.com/
+Avatar Link: https://lumenchiu.com/favicon/icon-dark.ico
 ```
