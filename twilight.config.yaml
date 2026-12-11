@@ -82,12 +82,17 @@ site:
                 # 副标题，支持单个字符串或字符串数组
                 subtitle:
                     - "Illuminate Our Paths"
+                    - "Illuminate Our Ideas"
+                    - "Illuminate Our Bugs"
+                    - "Lost in Code, Found in Light"
+                    - "Compiling Dreams, One Line at a Time"
+                    - "Every Mistake, a Lantern for Someone Else"
                 # 副标题打字机效果
                 typewriter:
                     # 启用副标题打字机效果
                     enable: true
                     # 打字速度 (毫秒)
-                    speed: 222
+                    speed: 120
                     # 删除速度 (毫秒)
                     deleteSpeed: 51
                     # 完全显示后的暂停时间 (毫秒)
