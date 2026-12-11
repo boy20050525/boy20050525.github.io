@@ -147,7 +147,14 @@ export default defineConfig({
             },
         }),
         mdx(),
-        sitemap(),
+        // 【修改】不讓示範頁、後台、訂閱頁出現在 sitemap
+        // 之後要公開某個頁面（例如 projects），把它從下面的清單拿掉就好
+        sitemap({
+            filter: (page) => {
+                const path = new URL(page).pathname;
+                return !/^\/(admin|albums|anime|diary|projects|skills|timeline|rss|atom)(\/|$)/.test(path);
+            },
+        }),
         svelte({
             preprocess: vitePreprocess(),
         }),
