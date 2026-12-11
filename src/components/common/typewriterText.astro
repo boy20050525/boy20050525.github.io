@@ -76,17 +76,37 @@ class TypewriterEffect {
         return this.texts[this.currentTextIndex] || '';
     }
 
+    // 【新增】計算「這句」和「下一句」開頭相同、可以保留的字數
+    private getKeepLength(): number {
+        const current = this.getCurrentText();
+        const next = this.texts[(this.currentTextIndex + 1) % this.texts.length] || '';
+        if (current === next) return 0;
+
+        let keep = 0;
+        while (keep < current.length && keep < next.length && current[keep] === next[keep]) {
+            keep++;
+        }
+
+        // 只保留完整的單字：退回到最後一個空格之後
+        // 例如 "Illuminate Our Bugs" → "Illuminate Our Bright" 會保留 "Illuminate Our "，不會留下半個 "B"
+        if (keep > 0 && keep < current.length && keep < next.length) {
+            keep = current.lastIndexOf(' ', keep - 1) + 1;
+        }
+        return keep;
+    }
+
     private type() {
         const currentText = this.getCurrentText();
 
         if (this.isDeleting) {
             // 删除字符
-            if (this.currentIndex > 0) {
+            // 【修改】只刪到與下一句不同的地方，相同的開頭保留
+            if (this.currentIndex > this.getKeepLength()) {
                 this.currentIndex--;
                 this.element.textContent = currentText.substring(0, this.currentIndex);
                 this.timeoutId = window.setTimeout(() => this.type(), this.deleteSpeed);
             } else {
-                // 删除完成，切换到下一条文本
+                // 删除完成，切换到下一条文本（保留的開頭會直接接著打下一句）
                 this.isDeleting = false;
                 this.currentTextIndex = (this.currentTextIndex + 1) % this.texts.length;
                 this.timeoutId = window.setTimeout(() => this.type(), this.speed);
