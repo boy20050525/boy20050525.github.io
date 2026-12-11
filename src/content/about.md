@@ -4,27 +4,28 @@ title: About
 
 # About This Site
 
-Twilight is a CMS integrated static blog template built with [Astro](https://astro.build) framework.
+This blog is built with [Twilight](https://github.com/Spr-Aachen/Twilight), a CMS-integrated static blog template powered by the [Astro](https://astro.build) framework.
+
+> Fun fact: Twilight is based on [Fuwari](https://github.com/saicaca/fuwari), another popular Astro blog template \:P
 
 ::github{repo="Spr-Aachen/Twilight"}
 
+# About Me
 
-## Milestones
+Hi, I'm Lumen! **Lumen** is Latin for "light". I hope this blog can be a small light for anyone walking a similar path: within my ability, I'd like to offer some direction and ideas along the way. Curious where the name came from? The story is in [my first post](/posts/2026/hello-world/).
 
-- Integrated content management system in [#1](https://github.com/Spr-Aachen/Twilight/pull/1)
-- Seamless wallpaper mode switching in [#2](https://github.com/Spr-Aachen/Twilight/pull/2)
-- Dynamic content container response in [#47](https://github.com/Spr-Aachen/Twilight/pull/47)
-- Seamless page component loading in [#48](https://github.com/Spr-Aachen/Twilight/pull/48)
-- Smart music playback handling in [#49](https://github.com/Spr-Aachen/Twilight/pull/49)
-- Infinite-level navigation system in [#50](https://github.com/Spr-Aachen/Twilight/pull/50)
-- Comprehensive statistics dashboard in [#51](https://github.com/Spr-Aachen/Twilight/pull/51)
-- Low-barrier configuration scheme in [#58](https://github.com/Spr-Aachen/Twilight/pull/58)
-- Dynamic breakpoint handling in [#68](https://github.com/Spr-Aachen/Twilight/pull/68)
-- Advanced content management in [#73](https://github.com/Spr-Aachen/Twilight/pull/73)
-- Nested category support in [#74](https://github.com/Spr-Aachen/Twilight/pull/74)
-- Comprehensive music card plugin in [#81](https://github.com/Spr-Aachen/Twilight/pull/81)
-- Refactored DecapCMS OAuth integration in [#107](https://github.com/Spr-Aachen/Twilight/pull/107)
-- Non-breaking PagesCMS support in [#114](https://github.com/Spr-Aachen/Twilight/pull/114)
-- Directory tree view component in [#117](https://github.com/Spr-Aachen/Twilight/pull/117)
-- Enhanced post card cover handler in [#141](https://github.com/Spr-Aachen/Twilight/pull/141)
-- Configurable post copy protection support in [#160](https://github.com/Spr-Aachen/Twilight/pull/160)
+I love learning new things. Here I organize what I've learned and share it as simply as I can, including the mistakes a beginner runs into along the way. Most posts are about tech, but you'll also find notes on life and my thoughts on whatever's on my mind.
+
+Different opinions, suggestions and corrections are always welcome. Feel free to leave a comment!
+
+**Currently:** Studying at the Department of Geomatics, National Cheng Kung University (NCKU).
+
+## Education
+
+- **2025 – Present** · National Cheng Kung University — Department of Geomatics
+- **2023 – 2025** · National Chi Nan University — Department of Information Management
+- **2020 – 2023** · Ching Cheng High School
+
+## Projects
+
+- **Pangolin RFQ Platform** — a software engineering course project
