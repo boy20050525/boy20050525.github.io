@@ -29,6 +29,9 @@ const current = currentProp ?? SOURCE_LANG;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const nameOf = (code: string) =>
     (LANGUAGE_CONFIG as Record<string, { displayName: string }>)[code]?.displayName ?? code;
+// 【新增】語言代碼（例如 en）換成翻譯服務用的代碼（例如 english），語言選單和自動分流都用這種代碼
+const translateCodeOf = (code: string) =>
+    (LANGUAGE_CONFIG as Record<string, { translateCode: string }>)[code]?.translateCode ?? code;
 
 const translations = (await getCollection("translations")).filter(
     (e) => e.id.split("/").slice(1).join("/") === slug,
@@ -41,11 +44,22 @@ const links = [
         return { code, href: `${base}/${code}/posts/${slug}/` };
     }),
 ];
+// 【新增】給自動分流用的版本清單：每個語言版本的代碼和網址
+const versions = links.map((l) => ({
+    lang: l.code,
+    translateCode: translateCodeOf(l.code),
+    href: l.href,
+}));
 ---
 
 {/* 【修改】加上主題的文字顏色 class，深色模式下才看得清楚（原本沒設定顏色，深色背景上是黑字） */}
+{/* 【新增】data-current、data-versions：讓語言選單知道這篇文章有哪些版本，切換語言時自動跳過去 */}
 {translations.length > 0 && (
-    <div class="post-translations ignore notranslate text-black/50 dark:text-white/50">
+    <div
+        class="post-translations ignore notranslate text-black/50 dark:text-white/50"
+        data-current={current}
+        data-versions={JSON.stringify(versions)}
+    >
         {current !== SOURCE_LANG && AI_NOTICE[current] && (
             <p class="post-translations-notice">{AI_NOTICE[current]}</p>
         )}
@@ -57,8 +71,10 @@ const links = [
                     <a
                         href={l.href}
                         hreflang={LANGUAGE_CONFIG[l.code as keyof typeof LANGUAGE_CONFIG]?.locale}
+                        data-translate-code={translateCodeOf(l.code)}
                         class="text-(--primary)"
                     >
+                        {/* 【新增】data-translate-code：點這個連結時，順便把讀者的語言換成這個版本的語言 */}
                         {nameOf(l.code)}
                     </a>
                 ),

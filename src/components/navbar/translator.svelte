@@ -2,7 +2,7 @@
 import { onDestroy, onMount } from "svelte";
 
 import { BREAKPOINT_LG } from "@constants/breakpoints";
-import { getTranslateLanguageFromConfig, getSiteLanguage, setStoredLanguage, getDefaultLanguage, getSourceLangForTarget } from "@/utils/language"; // 【修改】多 import getSourceLangForTarget
+import { getTranslateLanguageFromConfig, getSiteLanguage, setStoredLanguage, getStoredLanguage, getDefaultLanguage, getSourceLangForTarget, redirectToPostVersion } from "@/utils/language"; // 【修改】多 import getSourceLangForTarget；【新增】getStoredLanguage、redirectToPostVersion（文章版本自動分流）
 import { onClickOutside } from "@utils/widget";
 import { siteConfig } from "@/config";
 import { getSupportedTranslateLanguages } from "@/i18n/language";
@@ -44,6 +44,10 @@ function closePanel() {
 }
 
 async function changeLanguage(languageCode: string) {
+    // 【新增】在文章頁切換語言時，如果這篇有該語言的版本，先存好語言設定、直接換到那個版本
+    // 新頁面載入時 translate.js 會照存好的語言翻譯介面，所以這裡不用再做翻譯
+    setStoredLanguage(languageCode);
+    if (redirectToPostVersion(languageCode)) return;
     try {
         // 如果翻译脚本未加载，先加载
         if (!(window as any).translateScriptLoaded && typeof (window as any).loadTranslateScript === "function") {
@@ -83,16 +87,45 @@ function handleClickOutside(event: MouseEvent) {
     });
 }
 
+// 【新增】每次打開頁面（包含站內換頁）時，檢查要不要換到讀者語言的文章版本
+function redirectIfNeeded() {
+    redirectToPostVersion(getStoredLanguage());
+}
+
+// 【新增】讀者點文章上方的版本連結（例如在英文版點「繁體中文」）時，當作他換了語言：
+// 存好新的語言再跳過去，下一篇文章也會跟著顯示同一種語言
+function handleVersionLinkClick(event: MouseEvent) {
+    const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>(
+        ".post-translations a[data-translate-code]",
+    );
+    if (!link) return;
+    const code = link.dataset.translateCode;
+    if (!code) return;
+    // 攔下這次點擊，不讓 swup 用站內換頁的方式開啟（要整頁重新載入，翻譯才會套用新語言）
+    event.preventDefault();
+    event.stopPropagation();
+    setStoredLanguage(code);
+    window.location.href = link.href;
+}
+
 // 组件挂载时添加事件监听和初始化默认语言
 onMount(() => {
     document.addEventListener("click", handleClickOutside);
+    // 【新增】capture 階段攔截版本連結，要比 swup 早一步處理
+    document.addEventListener("click", handleVersionLinkClick, true);
+    // 【新增】站內換頁完成時（swup），檢查文章版本
+    document.addEventListener("swup:page:view", redirectIfNeeded);
     // 初始化当前语言为站点语言（优先缓存）
     currentLanguage = getSiteLanguage();
+    // 【新增】第一次打開網頁時也檢查一次
+    redirectIfNeeded();
 });
 
 onDestroy(() => {
     if (typeof document !== "undefined") {
         document.removeEventListener("click", handleClickOutside);
+        document.removeEventListener("click", handleVersionLinkClick, true); // 【新增】
+        document.removeEventListener("swup:page:view", redirectIfNeeded); // 【新增】
     }
 });
 </script>

@@ -255,3 +255,40 @@ export function toggleLanguage(langCode: string): void {
     translate.changeLanguage(langCode);
     setStoredLanguage(langCode);
 }
+
+// 【新增】文章版本自動分流 ------------------------------------------------
+// PostTranslations.astro 會在文章頁放一個 .post-translations 元素，
+// data-versions 裡記錄這篇文章有哪些語言版本、各自的網址。
+type PostVersion = { lang: string; translateCode: string; href: string };
+
+// 【新增】讀取目前頁面的文章版本資訊；不是文章頁、或這篇沒有譯文時回傳 null
+function readPostVersions(): { current: string; versions: PostVersion[] } | null {
+    if (typeof document === "undefined") return null;
+    const el = document.querySelector<HTMLElement>(".post-translations[data-versions]");
+    if (!el) return null;
+    try {
+        return {
+            current: el.dataset.current || "",
+            versions: JSON.parse(el.dataset.versions || "[]"),
+        };
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * 【新增】如果這篇文章有「讀者選的語言」的版本，而且不是目前這一頁，就跳過去。
+ * 例如：選 English 的讀者打開中文文章 → 跳到 /en/posts/...；
+ *       選繁中的讀者打開英文版 → 跳回中文原文。
+ * 用 location.replace 跳轉，按上一頁才不會在兩個版本之間來回跳。
+ * 有跳轉時回傳 true。
+ */
+export function redirectToPostVersion(translateCode: string | null): boolean {
+    if (typeof window === "undefined" || !translateCode) return false;
+    const info = readPostVersions();
+    if (!info) return false;
+    const target = info.versions.find((v) => v.translateCode === translateCode);
+    if (!target || target.lang === info.current) return false;
+    window.location.replace(target.href);
+    return true;
+}
