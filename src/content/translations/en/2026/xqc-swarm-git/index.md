@@ -5,10 +5,10 @@ title: >-
 published: 2026-12-20T00:00:00.000Z
 cover: ../../../../posts/2026/xqc-swarm-git/img/xqc-cover.jpg
 description: >-
-  A streamer who doesn't know how to code at all managed to make a game just by
+  A streamer who doesn't know how to code at all managed to make a game by
   commanding a whole group of AIs. After watching his stream highlight, I want
-  to talk about several concepts he brought up in the stream in the simplest
-  terms: AI agent, Swarm, and that phrase "do the git thing".
+  to talk about several concepts he mentioned in the simplest terms: AI agent,
+  Swarm, and that phrase "do the git thing".
 tags:
   - AI
   - Git
@@ -18,36 +18,36 @@ lang: en
 ---
 <!-- 此檔由 scripts/translate-posts.mjs 自動產生，請修改原文：src/content/posts/2026/xqc-swarm-git/index.md -->
 
-## Introduction: How far can you go without knowing how to code, just by giving prompts?
+## Introduction: How Far Can You Get Without Writing a Single Line of Code, Just by Giving Instructions?
 
-Lately, I’ve been watching quite a few [xQc](https://www.youtube.com/@xQcOW) stream highlights: he yells into his microphone, and a whole bunch of AIs on screen write code for him.
+Recently, I've watched quite a few [xQc](https://www.youtube.com/@xQcOW) stream highlights: he yells into his microphone, and an entire group of AIs on screen writes code for him.
 
-I have to admit, xQc really understands streaming entertainment, and I laughed out loud at his antics several times. But after the laughter died down, I realized he kept running into real development pain points. For example, without version control, the game lacked a reference point or a rollback save point; the things the AI made often weren't what he wanted, and he couldn't go back either.
+I have to admit, xQc really understands stream entertainment, and I was amused by his antics several times. But after laughing, I realized he kept running into real-world development pain points. For instance, without version control, the game had no referenceable or revertible save points, and the things the AI generated were often not what he wanted, yet he couldn't go back.
 
-By stumbling along the way, he actually brought up quite a few real-world concepts. In this post, I want to share a few of these terms—they aren't just stream memes, but things actually used in AI coding tools.
+Stumbling along the way like this, he actually brought up quite a few genuine concepts. In this post, I want to share a few of these terms. They aren't just streaming memes; they are tools actually used in AI coding workflows.
 
 ## What is an AI agent?
 
 The ChatGPT and Claude we usually use are mostly "you ask a question, it gives an answer."
 
-**AI agents** go a step further: you give them a task, and they **do it themselves**. They will open files, write code, run it, check the results, fix errors themselves, and keep going until it's done.
+**AI agents** go a step further: you give them a task, and they **do it themselves**. They will open files on their own, write code, execute it, check the results, fix errors themselves, and keep going until it's done.
 
-Think of it as an **intern who can get things done on their own**. You say "help me build a login page," and instead of just giving you advice, it actually builds the page.
+You can think of it as an **intern who does things on their own**. You say, "Help me build a login page," and it doesn't just give you suggestions—it actually builds the page.
 
-> And xQc is even more hardcore; he hired a whole bunch of interns at once, making it look like an AI sweatshop.
+> And xQc went even harder: he hired a whole bunch of interns at once, making it look basically like an AI sweatshop.
 
-## Swarm it! If one person isn't enough, call a crowd
+## Swarm it! One person isn't enough, so summon a crowd
 
-A single agent basically works sequentially—finishing one thing before moving to the next. But making a game requires characters, maps, items, sound effects... doing them one by one is just too slow.
+A single agent basically works sequentially, finishing one thing before moving to the next. But making a game requires characters, maps, items, sound effects... doing them one by one is simply too slow.
 
-So xQc's approach is: **summoning many agents at once to divide and conquer simultaneously.** This is what he often yells out as **Swarm**.
+So xQc's approach is: **summon many agents at once to divide and conquer simultaneously.** This is what he often calls a **Swarm**.
 
-> During his streams, he would sometimes also shout **Zerg it**. The Zerg are a race from StarCraft that overwhelms opponents with sheer numbers, so Zerg it means "spawn even more agents," roughly ten times the scale of a Swarm. This isn't an official technical term, but rather gaming slang.
+> During his stream, he would sometimes shout **Zerg it**. The Zerg are a race in *StarCraft* that overwhelm opponents with sheer numbers, so "Zerg it" means "spawn even more agents," roughly ten times the scale of a Swarm. This isn't a official technical term, but rather gaming slang.
 
 To use a kitchen analogy:
 
-- **A single chef**: Cuts the vegetables, then makes the soup, then grills the meat, and finally plates the dish, doing everything one step at a time.
-- **An entire kitchen**: Someone cuts vegetables, someone makes soup, someone grills meat—everyone starts working at the same time, getting dishes out much faster.
+- **A single chef**: chops vegetables first, then makes soup, then grills meat, and finally plates the food, doing it all dish by dish.
+- **An entire kitchen**: someone is chopping vegetables, someone is making soup, someone is grilling meat—everyone starts working at the same time, and food gets served much faster.
 
 ```mermaid
 flowchart TD
@@ -61,40 +61,40 @@ flowchart TD
     D --> Game
 ```
 
-He kept scaling it up, to the point where the head of OpenAI Codex personally showed up to teach him how to let agents **run up to 128 at the same time**, while casually reminding everyone: doing this will burn through your usage quota, so definitely don't try this at home.
+As he went bigger and bigger, the head of OpenAI Codex even showed up personally to teach him how to let agents **run up to 128 simultaneously**, while reminding everyone: doing this will burn through your usage quotas, so please don't try this at home.
 
-It sounds impressive, but when a bunch of AIs work simultaneously, trouble follows right behind.
+It sounds impressive, but when a bunch of AIs work simultaneously, trouble follows right along.
 
-## Disaster zone: Half of the AIs are editing the old version of the game
+## Disaster Area: Half the AIs Are Modifying an Old Version of the Game
 
-Imagine twenty chefs in a kitchen cooking at the same time, except:
+Imagine twenty chefs in a kitchen cooking at the same time, but:
 
-- Someone got hold of an **old recipe** and is cooking according to a method that's no longer wanted.
-- Two people are **modifying the same dish at the same time**—you add salt, I add sugar, and in the end, nobody can explain why the taste changed.
-- Someone ruined a dish, but **nobody remembers what the originally delicious version looked like**, and they can't go back.
+- Someone got an **outdated recipe** and is still cooking using a method that's no longer needed.
+- Two people are **modifying the same dish at the same time**—you add salt, I add sugar, and in the end, nobody can explain why the flavor changed.
+- Someone ruins a dish, but **no one remembers what the originally delicious version tasted like**, and they can't revert to it.
 
-xQc's stream literally staged this exact scene: **Half of the agents were modifying an older version of the game.** Plus, agents modified the same file at the same time, and his computer was dragged to the brink of crashing by the massive horde of agents—the situation was chaotic to the extreme.
+xQc's stream literally staged this exact scene: **Half of the agents were modifying an old version of the game.** Coupled with agents modifying the same file at the same time and his computer being dragged to the brink of collapse by the massive horde of agents, the situation was chaotic to the extreme.
 
 The solution at that moment was that famous catchphrase: **"do the git thing."**
 
-The funniest part is that he had no idea what Git was at the time, and even had to rely on chat viewers to help him install it, yet he still said: "I don't know what that is, just do it anyway."
+The funniest part is that he had no idea what Git was at the time, and even had to rely on viewers in the chat to help him install it, but he still said, "I don't know what that is, just do it anyway."
 
 ## What is Git?
 
-If you play games, you definitely understand **saving**.
+If you play video games, you definitely understand **saving your progress**.
 
-Save before fighting a boss, load the game if you lose, and go back to the state before the boss fight to try again. **Git is a tool for saving your project.**
+You save your game before fighting a boss, and if you lose, you load your save, returning to the state before the fight to try again. **Git is a tool for saving your project's progress.**
 
 It has a few core concepts, translated into gaming terms:
 
-| Git Term | Plain English | Gaming Analogy |
+| Git Term | Plain English Translation | Gaming Analogy |
 | --- | --- | --- |
 | commit | Save a version | Save game |
-| Roll back to an old commit | Go back to a previous version | Load game |
+| Roll back to an old commit | Return to a previous version | Load save |
 | branch | Create a branch | Open a new save slot to test a new playstyle |
-| merge | Merge the branch back | Merge the progress from the new save slot back into the main storyline |
+| merge | Merge the branch back | Merge progress from the new save back to the main storyline |
 
-The most crucial of these is **branch**. Every agent works on **its own copy**, so they don't step on each other's toes; once they are done, they merge the results back into the main line.
+The most crucial among these is **branch**. Every agent works on **its own copy**, so they won't step on each other's toes; once they're done, they merge their results back into the main line.
 
 ```mermaid
 flowchart LR
@@ -105,37 +105,38 @@ flowchart LR
     B --> Main2
 ```
 
-Going back to the kitchen analogy:
+Back to the kitchen analogy:
 
-- **Every chef gets a photocopy of the exact same latest recipe**, so nobody ends up with an old version.
-- Everyone **makes edits on their own copy**, instead of writing all over the same sheet of paper at the same time.
-- Every time an edit is done, **a version is saved**, so if something gets ruined, you can roll back to the last delicious version at any time.
+- **Every chef gets a copy of the exact same latest recipe**, so nobody ends up with an outdated version.
+- Everyone **makes changes on their own copy**, so they aren't scribbling on the same sheet of paper at the same time.
+- Every time something is successfully modified, **a version is saved**, and if it gets ruined, you can revert to the last delicious version at any time.
 
-So, Swarm makes the work faster, and Git keeps this group of AIs **from turning into a complete mess**. When the two are paired together, they actually become useful.
+Therefore, Swarm makes work faster, and Git keeps this group of AIs **from falling into complete chaos**. When the two are paired together, they actually become useful.
 
-> I first experienced this in a university class. Back then, I used Git for a project with classmates for the first time, and when everyone finished their respective edits and needed to merge, we often spent a ton of time resolving conflicts. But that time also made me understand how important Git is: it lets us keep track of the project's status at any time, and through version control, allows the project to be built smoothly step by step.
+> I first experienced this during a college class. That was the first time I used Git to work on a project with classmates, and when everyone had finished their respective changes and needed to merge, we often spent a ton of time resolving conflicts. But that experience also made me understand how important Git is: it lets us keep track of the project's status at any time, and through version control, allows the project to be built smoothly step by step.
 
-## Actually, the website you are looking at right now runs on Git too
+## Actually, the Website You're Reading Right Now Runs on Git
 
-Writing up to this point made me realize that Git isn't far from me at all.
+Writing up to this point, I realized that Git is actually not far from me at all.
 
-All the files for this blog are hosted on GitHub. Every time I finish writing an article or change some settings, I:
+All the files for this blog are hosted on GitHub. Every time I finish writing an article or modify some settings, I do these things:
 
-1. `git commit`: Save a version, and jot down what was changed this time.
-2. `git push`: Upload the save file to GitHub.
-3. Once GitHub receives it, it automatically rebuilds and launches the website.
+1. `git add`: Select the files I want to save this time.
+2. `git commit`: Save a version and make a note of what was changed.
+3. `git push`: Upload the save to GitHub.
+4. After receiving it, GitHub automatically rebuilds the website and deploys it online.
 
-There's no need to fear breaking things either, because Git can restore files back to the previous save. Previously, I only thought of Git as "commands you have to type to upload a website," but after watching xQc's stream, I truly appreciated why it's so important.
+There's no need to panic if you break something; Git can restore the files to the previous save. In the past, I just thought Git was "the command you have to type to upload a website," but after watching xQc's stream, I truly grasped why it's so important.
 
-If you are interested in setting up a site, you can check out my previous post [Astro 部落格架站入門](/posts/2026/astro-setup-guide/), which uses Git and GitHub.
+If you're interested in building a website, you can check out my previous post [Astro 部落格架站入門](/posts/2026/astro-setup-guide/), which utilizes Git and GitHub.
 
 ## Conclusion
 
-Seeing the game xQc ultimately produced actually turned out pretty decent, which made me admire his perseverance and his ability to turn the whole process into an entertaining stream.
+Seeing the game xQc finally created actually shaping up quite nicely made me admire his perseverance, as well as his ability to turn the whole process into an entertaining livestream.
 
-But it also got me thinking: in this era where AI is everywhere, someone who knows nothing about programming and doesn't even know technical terms can build a game with a bunch of AI agents. Even though he burned through tokens like crazy, he once said, "I'm ready to drop 100k USD on this anyway," so clearly he's not short on cash.
+But this also got me thinking: in this era where AI is everywhere, someone who knows nothing about programming and doesn't even know technical terms can build a game with a bunch of AI agents. Although tokens were burned heavily, he himself has said, "I'm prepared to drop $100k on this anyway," so clearly he's not short on cash.
 
-Looking at it the other way around, if even people who can't code can achieve this, then for those who do understand tech, AI is like having an entire team at your disposal. The more solid your fundamentals are and the better you know how to direct these AIs, the smoother and faster future development will be.
+Conversely, if even someone who can't code can achieve this, then for those who *do* understand technology, AI is like having an entire team at your disposal. The more solid your fundamentals are and the better you know how to direct these AIs, the smoother and faster future development will be.
 
 ## References
 
@@ -144,4 +145,4 @@ Looking at it the other way around, if even people who can't code can achieve th
 - [Swarm it meaning: xQc's AI words, explained（Ergini）](https://ergini.com/blog/swarm-it-meaning)
 - [xQc AI Academy：整理直播片段的學習網站](https://xqc.academy/)
 
-> This is a sharing post written after watching xQc's stream highlights, putting what I understood into as simple terms as possible. If there are any mistakes, please let me know in the comments!
+> This is a sharing post written after watching xQc's stream highlights, putting what I understood into the simplest terms possible. If there are any mistakes, please let me know in the comments!
