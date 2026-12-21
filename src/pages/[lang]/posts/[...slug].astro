@@ -161,11 +161,12 @@ const jsonLd = {
             </div>
             <!-- title -->
             <div class="relative onload-animation-up">
+                {/* 【修改】加上 ignore：Gemini 翻好的標題，不讓 translate.js 再機翻一次 */}
                 <div
                     data-pagefind-body
                     data-pagefind-weight="10"
                     data-pagefind-meta="title"
-                    class="transition w-full block font-bold mb-3
+                    class="ignore transition w-full block font-bold mb-3
                     text-3xl md:text-[2.25rem]/[2.75rem]
                     text-black/90 dark:text-white/90
                     md:before:w-1 before:h-5 before:rounded-md before:bg-(--primary)

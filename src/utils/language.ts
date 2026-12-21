@@ -5,6 +5,7 @@ import {
     translateToLangMap,
     LANGUAGE_CONFIG,
     LANGUAGE_REGION_MAP,
+    ENABLED_TRANSLATE_CODES, // 【新增】語言選單開放的語言
 } from "@i18n/language";
 import {
     siteConfig,
@@ -28,7 +29,13 @@ export function setStoredLanguage(lang: string): void {
 // 获取存储的语言设置
 export function getStoredLanguage(): string | null {
     if (typeof localStorage !== "undefined") {
-        return localStorage.getItem(LANG_STORAGE_KEY);
+        const stored = localStorage.getItem(LANG_STORAGE_KEY);
+        // 【新增】以前選過、現在已經不開放的語言（例如日文），當作沒選過，回到預設
+        if (stored && !ENABLED_TRANSLATE_CODES.includes(stored)) {
+            localStorage.removeItem(LANG_STORAGE_KEY);
+            return null;
+        }
+        return stored;
     }
     return null;
 }

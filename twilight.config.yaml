@@ -8,7 +8,7 @@ site:
     subtitle: "Personal Blog"
     # 语言配置
     lang: "en"
-    # 翻译配置
+        # 翻译配置
     translate:
         # 启用翻译功能
         enable: true
@@ -17,12 +17,14 @@ site:
         # 显示语言选择下拉框
         showSelectTag: false
         # 自动检测用户语言
-        autoDiscriminate: true
+        autoDiscriminate: false   # 【修改】改成 false，不要依訪客的瀏覽器語言自動翻譯
         # 翻译时忽略的 CSS 类名
         ignoreClasses:
             - "ignore"
             - "banner-title"
             - "banner-subtitle"
+            - "custom-md"   # 【新增】Markdown 內容（文章內文、About、Friends）不翻譯
+            - "twikoo"      # 【新增】留言區不翻譯
         # 翻译时忽略的 HTML 标签
         ignoreTags:
             - "script"

@@ -186,10 +186,26 @@ export function hasLocalTranslation(lang: SupportedLanguage): boolean {
 }
 
 /**
+ * 【新增】語言選單上要顯示的語言。
+ * 文章只有「中文原文」和「Gemini 翻好的英文」兩個高品質版本，所以只開放這兩個。
+ * 以後 Gemini 多翻了其他語言（例如 zh_hans），把它加進這個清單就好。
+ * 注意：LANGUAGE_CONFIG 本身不刪，因為主題其他地方（日期、介面文字）還會用到。
+ */
+export const ENABLED_LANGUAGES: SupportedLanguage[] = ["en", "zh_hant"];
+
+/** 【新增】開放的語言，換成翻譯服務用的代碼（例如 english、chinese_traditional） */
+export const ENABLED_TRANSLATE_CODES: string[] = ENABLED_LANGUAGES.map(
+    (lang) => LANGUAGE_CONFIG[lang].translateCode,
+);
+
+/**
  * 获取所有支持翻译的语言列表（用于 Translator）
  */
 export function getSupportedTranslateLanguages() {
-    return Object.entries(LANGUAGE_CONFIG).map(([code, config]) => ({
+    // 【修改】只回傳 ENABLED_LANGUAGES 裡的語言，語言選單就只會出現這幾個
+    return Object.entries(LANGUAGE_CONFIG)
+        .filter(([code]) => ENABLED_LANGUAGES.includes(code as SupportedLanguage))
+        .map(([code, config]) => ({
         code: config.translateCode,
         name: config.displayName,
         icon: config.icon,
