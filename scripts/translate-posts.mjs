@@ -226,8 +226,11 @@ async function main() {
             const outFile = path.join(OUTPUT_DIR, lang, rel);
             const key = `${lang}/${rel}`;
             expected.add(key);
-            const hash = sha(`${PROMPT_VERSION}\n${lang}\n${raw}`);
-            if (!FORCE && cache[key] === hash && fs.existsSync(outFile)) continue;
+            // 【修改】算指紋前先把換行符號統一成 LF：Windows 上檔案可能被轉成 CRLF，
+            // 內容沒變但指紋不同，會白白重翻。為了相容舊紀錄，新舊兩種指紋符合任一個都算沒變。
+            const hash = sha(`${PROMPT_VERSION}\n${lang}\n${raw.replace(/\r\n/g, "\n")}`);
+            const legacyHash = sha(`${PROMPT_VERSION}\n${lang}\n${raw}`);
+            if (!FORCE && (cache[key] === hash || cache[key] === legacyHash) && fs.existsSync(outFile)) continue;
             jobs.push({ srcFile, outFile, lang, key, hash });
         }
     }
